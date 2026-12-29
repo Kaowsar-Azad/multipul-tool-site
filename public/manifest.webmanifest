@@ -1,0 +1,16 @@
+{
+  "name": "LocalDesk — Private Browser Tools",
+  "short_name": "LocalDesk",
+  "description": "Voice PDF & Image Form Filler, Bangla/Global Voice Typing & On-Device Translator, and Mobile-to-Laptop P2P Transfer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
