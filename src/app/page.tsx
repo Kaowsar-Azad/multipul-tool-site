@@ -3,28 +3,14 @@ import {
   ArrowRight,
   ArrowLeftRight,
   Check,
-  Combine,
-  FileImage,
-  FileSpreadsheet,
   FileText,
   Globe2,
-  Hash,
-  IdCard,
-  ImageDown,
-  Images,
   Infinity as InfinityIcon,
-  KeyRound,
   Languages,
-  Mail,
   Mic,
-  Minimize2,
   QrCode,
-  Scaling,
-  Scissors,
   ShieldCheck,
   Sparkles,
-  Table2,
-  UserSquare2,
 } from "lucide-react";
 import {
   SITE_DESCRIPTION,
@@ -35,8 +21,8 @@ import {
 import {
   ALL_TOOLS,
   type ToolCategory,
-  type ToolIconKey,
 } from "@/config/tools-registry";
+import { ToolIcon } from "@/components/icons/ToolIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
@@ -65,27 +51,6 @@ const HOME_SCHEMA = {
     url: `${SITE_URL}${tool.href}`,
     description: tool.seoDescription,
   })),
-};
-
-const ICON_MAP: Record<ToolIconKey, typeof FileText> = {
-  "file-text": FileText,
-  mic: Mic,
-  transfer: ArrowLeftRight,
-  merge: Combine,
-  split: Scissors,
-  minimize: Minimize2,
-  "image-pdf": Images,
-  "pdf-image": FileImage,
-  "mail-doc": Mail,
-  "id-card": IdCard,
-  "user-square": UserSquare2,
-  resize: Scaling,
-  "image-compress": ImageDown,
-  "sheet-in": FileSpreadsheet,
-  "sheet-out": Table2,
-  qr: QrCode,
-  key: KeyRound,
-  hash: Hash,
 };
 
 const CATEGORY_SECTIONS: readonly {
@@ -452,34 +417,31 @@ export default function HomePage() {
                 </div>
 
                 <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                  {tools.map((tool) => {
-                    const Icon = ICON_MAP[tool.icon] ?? FileText;
-                    return (
-                      <Link
-                        key={tool.id}
-                        href={tool.href}
-                        className="bento-card group flex items-start gap-3.5 rounded-xl p-4"
-                      >
-                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                          <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="truncate text-sm font-bold text-foreground group-hover:text-accent">
-                              {tool.shortLabel}
-                            </span>
-                            <ArrowRight
-                              className="h-3.5 w-3.5 shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
-                              aria-hidden="true"
-                            />
-                          </div>
-                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-foreground-muted">
-                            {tool.tagline}
-                          </p>
+                  {tools.map((tool) => (
+                    <Link
+                      key={tool.id}
+                      href={tool.href}
+                      className="bento-card group flex items-start gap-3.5 rounded-xl p-4"
+                    >
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                        <ToolIcon iconKey={tool.icon} className="h-4.5 w-4.5" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="truncate text-sm font-bold text-foreground group-hover:text-accent">
+                            {tool.shortLabel}
+                          </span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                            aria-hidden="true"
+                          />
                         </div>
-                      </Link>
-                    );
-                  })}
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-foreground-muted">
+                          {tool.tagline}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             );

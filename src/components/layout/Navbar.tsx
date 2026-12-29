@@ -3,14 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Mic, ArrowLeftRight, LayoutGrid, Menu, X } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+  HiOutlineArrowsRightLeft,
+  HiOutlineBars3,
+  HiOutlineDocumentText,
+  HiOutlineMicrophone,
+  HiOutlineXMark,
+} from "react-icons/hi2";
 import { SITE_NAME, TOOL_NAV_ITEMS } from "@/config/site";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
-const NAV_ICONS: Record<string, typeof FileText> = {
-  "/form-filler": FileText,
-  "/voice-typing": Mic,
-  "/transfer": ArrowLeftRight,
+const NAV_ICONS: Record<string, IconType> = {
+  "/form-filler": HiOutlineDocumentText,
+  "/voice-typing": HiOutlineMicrophone,
+  "/transfer": HiOutlineArrowsRightLeft,
 };
 
 export function Navbar() {
@@ -58,7 +65,7 @@ export function Navbar() {
           className="hidden items-center gap-1 rounded-full border border-border bg-surface-subtle/80 p-1 md:flex"
         >
           {TOOL_NAV_ITEMS.map((item) => {
-            const Icon = NAV_ICONS[item.href] ?? FileText;
+            const Icon = NAV_ICONS[item.href] ?? HiOutlineDocumentText;
             const active = isActive(item.href);
             return (
               <Link
@@ -72,21 +79,13 @@ export function Navbar() {
                 }`}
               >
                 <Icon
-                  className={`h-3.5 w-3.5 ${active ? "text-accent" : ""}`}
-                  strokeWidth={1.9}
+                  className={`h-4 w-4 ${active ? "text-accent" : ""}`}
                   aria-hidden="true"
                 />
                 <span>{item.shortLabel}</span>
               </Link>
             );
           })}
-          <Link
-            href="/#all-tools"
-            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-foreground-muted transition-all duration-150 hover:text-foreground"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
-            <span>All 18 Tools</span>
-          </Link>
         </nav>
 
         {/* Right Utility Group */}
@@ -108,9 +107,9 @@ export function Navbar() {
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-surface text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground md:hidden"
           >
             {mobileOpen ? (
-              <X className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
+              <HiOutlineXMark className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-4.5 w-4.5" strokeWidth={1.8} aria-hidden="true" />
+              <HiOutlineBars3 className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
@@ -125,7 +124,7 @@ export function Navbar() {
         >
           <div className="flex flex-col gap-1">
             {TOOL_NAV_ITEMS.map((item) => {
-              const Icon = NAV_ICONS[item.href] ?? FileText;
+              const Icon = NAV_ICONS[item.href] ?? HiOutlineDocumentText;
               const active = isActive(item.href);
               return (
                 <Link
@@ -139,19 +138,11 @@ export function Navbar() {
                       : "text-foreground-secondary hover:bg-surface-subtle hover:text-foreground"
                   }`}
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
+                  <Icon className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
-            <Link
-              href="/#all-tools"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground"
-            >
-              <LayoutGrid className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
-              <span>Browse All 18 Tools</span>
-            </Link>
             <div className="mt-2 flex items-center gap-4 border-t border-border pt-2.5 text-xs font-medium text-foreground-muted">
               <Link
                 href="/about"

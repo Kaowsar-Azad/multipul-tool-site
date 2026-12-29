@@ -35,6 +35,10 @@ export type TransferFeedItem = ReceivedTextItem | ReceivedFileItem;
 
 type WirePacket =
   | {
+      type: "pair-token";
+      secret: string;
+    }
+  | {
       type: "text";
       id: string;
       text: string;
@@ -56,7 +60,65 @@ type WirePacket =
     };
 
 const PEER_PREFIX = "localdesk-p2p-";
+const TRUSTED_PREFIX = "localdesk-trusted-";
+const TRUSTED_STORAGE_KEY = "localdesk_trusted_pair_v1";
 const CHUNK_SIZE = 64 * 1024; // 64 KB safe WebRTC DataChannel chunk
+
+export interface SavedTrustedPair {
+  secret: string;
+  role: "host" | "guest";
+  pairedAt: number;
+}
+
+export function generateTrustedPairSecret(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(12);
+    crypto.getRandomValues(bytes);
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+}
+
+export function loadSavedPair(): SavedTrustedPair | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(TRUSTED_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SavedTrustedPair>;
+    if (
+      typeof parsed.secret === "string" &&
+      parsed.secret.length >= 12 &&
+      (parsed.role === "host" || parsed.role === "guest")
+    ) {
+      return {
+        secret: parsed.secret,
+        role: parsed.role,
+        pairedAt: typeof parsed.pairedAt === "number" ? parsed.pairedAt : Date.now(),
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveTrustedPair(pair: SavedTrustedPair): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(TRUSTED_STORAGE_KEY, JSON.stringify(pair));
+  } catch {
+    // Ignore storage quota errors in private browsing
+  }
+}
+
+export function clearSavedPair(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(TRUSTED_STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
 
 interface IncomingFileBuffer {
   fileName: string;
@@ -93,6 +155,7 @@ export interface P2PEvents {
   onStatusChange: (status: P2PConnectionStatus, detail?: string) => void;
   onTextReceived: (item: ReceivedTextItem) => void;
   onFileUpdate: (item: ReceivedFileItem) => void;
+  onPairTokenReceived?: (secret: string) => void;
 }
 
 export class P2PTransferClient {
@@ -220,6 +283,86 @@ export class P2PTransferClient {
     });
   }
 
+  public async hostTrustedSession(secret: string): Promise<void> {
+    this.destroy();
+    this.events.onStatusChange(
+      "initializing",
+      "Listening for your remembered device..."
+    );
+
+    const peer = await this.createPeerInstance(`${TRUSTED_PREFIX}${secret}`);
+    this.peer = peer;
+
+    peer.on("open", () => {
+      this.events.onStatusChange(
+        "waiting",
+        "Remembered device ready — open /transfer on your other device to auto-connect."
+      );
+    });
+
+    peer.on("connection", (conn) => {
+      if (this.connection && this.connection.open) {
+        this.connection.close();
+      }
+      this.attachConnection(conn);
+    });
+
+    peer.on("error", (err) => {
+      const errType = (err as { type?: string }).type;
+      if (errType === "unavailable-id") {
+        this.events.onStatusChange(
+          "waiting",
+          "Another tab is already listening for this device."
+        );
+        return;
+      }
+      this.events.onStatusChange(
+        "error",
+        err.message || "Signaling connection interrupted."
+      );
+    });
+  }
+
+  public async joinTrustedSession(secret: string): Promise<void> {
+    this.destroy();
+    this.events.onStatusChange(
+      "waiting",
+      "Looking for your remembered device... open /transfer on your other device to auto-connect."
+    );
+
+    const peer = await this.createPeerInstance();
+    this.peer = peer;
+
+    peer.on("open", () => {
+      const conn = peer.connect(`${TRUSTED_PREFIX}${secret}`, {
+        reliable: true,
+        serialization: "binary",
+      });
+      this.attachConnection(conn);
+    });
+
+    peer.on("error", (err) => {
+      const errType = (err as { type?: string }).type;
+      if (errType === "peer-unavailable") {
+        this.events.onStatusChange(
+          "waiting",
+          "Waiting for your remembered device to open /transfer (auto-retrying)..."
+        );
+        return;
+      }
+      this.events.onStatusChange(
+        "error",
+        err.message || "Could not reach remembered device."
+      );
+    });
+  }
+
+  public sendPairToken(secret: string): void {
+    if (!this.connection || !this.connection.open) return;
+    const packet: WirePacket = { type: "pair-token", secret };
+    this.connection.send(packet);
+  }
+
   private attachConnection(conn: DataConnection): void {
     this.connection = conn;
 
@@ -245,6 +388,13 @@ export class P2PTransferClient {
 
   private handleIncomingPacket(packet: WirePacket): void {
     if (!packet || typeof packet !== "object" || !("type" in packet)) return;
+
+    if (packet.type === "pair-token") {
+      if (typeof packet.secret === "string" && packet.secret.length >= 12) {
+        this.events.onPairTokenReceived?.(packet.secret);
+      }
+      return;
+    }
 
     if (packet.type === "text") {
       this.events.onTextReceived({
