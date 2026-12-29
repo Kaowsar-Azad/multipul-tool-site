@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans, Noto_Sans_Bengali, JetBrains_Mono } from "next/font/
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
+import { ToolStripBar } from "@/components/layout/ToolStripBar";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -129,6 +130,7 @@ export default function RootLayout({
         </a>
         <JsonLd data={GLOBAL_SCHEMA} />
         <Navbar />
+        <ToolStripBar />
         <main id="main-content" className="flex-1">
           {children}
         </main>

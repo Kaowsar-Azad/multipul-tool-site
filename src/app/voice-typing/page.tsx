@@ -79,7 +79,7 @@ export default function VoiceTypingPage() {
             Dictate in Bengali or 100+ languages with unlimited $0 on-device translation.
           </p>
         </div>
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-success-border bg-success-soft px-3 py-1 text-xs font-semibold text-success">
+        <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-success-border bg-success-soft px-3 py-1 text-xs font-semibold whitespace-nowrap text-success">
           <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
           Unlimited • Local AI
         </span>

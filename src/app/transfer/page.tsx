@@ -79,7 +79,7 @@ export default function TransferPage() {
             Direct WebRTC sharing for text, links, photos, and PDFs — no login, zero cloud storage.
           </p>
         </div>
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-success-border bg-success-soft px-3 py-1 text-xs font-semibold text-success">
+        <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-success-border bg-success-soft px-3 py-1 text-xs font-semibold whitespace-nowrap text-success">
           <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
           Encrypted P2P
         </span>

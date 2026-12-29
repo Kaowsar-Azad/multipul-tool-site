@@ -207,6 +207,15 @@
   top: 1rem;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Clean print-to-PDF support for edited Word (.docx) documents */
 @media print {
   body * {

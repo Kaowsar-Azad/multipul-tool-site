@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/config/site";
+import { ALL_TOOLS } from "@/config/tools-registry";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-29T00:00:00.000Z");
+
+  const toolEntries: MetadataRoute.Sitemap = ALL_TOOLS.map((tool) => ({
+    url: `${SITE_URL}${tool.href}`,
+    lastModified,
+    changeFrequency: "weekly",
+    priority: tool.category === "core" ? 0.95 : 0.85,
+  }));
 
   return [
     {
@@ -13,24 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1.0,
     },
-    {
-      url: `${SITE_URL}/form-filler`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${SITE_URL}/voice-typing`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/transfer`,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
+    ...toolEntries,
     {
       url: `${SITE_URL}/about`,
       lastModified,

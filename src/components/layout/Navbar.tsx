@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileText, Mic, ArrowLeftRight, Menu, X } from "lucide-react";
+import { FileText, Mic, ArrowLeftRight, LayoutGrid, Menu, X } from "lucide-react";
 import { SITE_NAME, TOOL_NAV_ITEMS } from "@/config/site";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 
@@ -80,6 +80,13 @@ export function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/#all-tools"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-foreground-muted transition-all duration-150 hover:text-foreground"
+          >
+            <LayoutGrid className="h-3.5 w-3.5" strokeWidth={1.9} aria-hidden="true" />
+            <span>All 18 Tools</span>
+          </Link>
         </nav>
 
         {/* Right Utility Group */}
@@ -137,6 +144,14 @@ export function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              href="/#all-tools"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-h-[44px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-foreground-secondary transition-colors hover:bg-surface-subtle hover:text-foreground"
+            >
+              <LayoutGrid className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.9} aria-hidden="true" />
+              <span>Browse All 18 Tools</span>
+            </Link>
             <div className="mt-2 flex items-center gap-4 border-t border-border pt-2.5 text-xs font-medium text-foreground-muted">
               <Link
                 href="/about"

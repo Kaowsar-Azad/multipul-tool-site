@@ -3,14 +3,28 @@ import {
   ArrowRight,
   ArrowLeftRight,
   Check,
+  Combine,
+  FileImage,
+  FileSpreadsheet,
   FileText,
   Globe2,
+  Hash,
+  IdCard,
+  ImageDown,
+  Images,
   Infinity as InfinityIcon,
+  KeyRound,
   Languages,
+  Mail,
   Mic,
+  Minimize2,
   QrCode,
+  Scaling,
+  Scissors,
   ShieldCheck,
   Sparkles,
+  Table2,
+  UserSquare2,
 } from "lucide-react";
 import {
   SITE_DESCRIPTION,
@@ -18,18 +32,24 @@ import {
   SITE_URL,
   buildPageMetadata,
 } from "@/config/site";
+import {
+  ALL_TOOLS,
+  type ToolCategory,
+  type ToolIconKey,
+} from "@/config/tools-registry";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = buildPageMetadata({
-  title: `${SITE_NAME} — Voice Form Filler, Voice Typing & P2P Transfer`,
+  title: `${SITE_NAME} — 18 Private Browser Tools (Voice, PDF & Image)`,
   description: SITE_DESCRIPTION,
   path: "/",
   keywords: [
     "voice pdf form filler",
     "bangla voice typing online",
-    "fill pdf form by voice",
+    "300x300 job photo resizer",
+    "merge pdf online free no upload",
+    "passport photo maker 35x45mm",
     "mobile to laptop file transfer",
-    "offline browser translator bangla to english",
     "private browser tools",
   ],
 });
@@ -38,33 +58,62 @@ const HOME_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: `${SITE_NAME} Browser Utilities`,
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Voice PDF & Image Form Filler",
-      url: `${SITE_URL}/form-filler`,
-      description:
-        "Click any field on a PDF or scanned form image, speak in Bengali or 100+ languages, auto-translate on-device, and download a clean PDF.",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Voice Typing & On-Device Translator",
-      url: `${SITE_URL}/voice-typing`,
-      description:
-        "Free unlimited browser dictation in Bengali and 100+ languages paired with unlimited on-device translation.",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Mobile to Laptop Quick Transfer",
-      url: `${SITE_URL}/transfer`,
-      description:
-        "Direct peer-to-peer WebRTC file and text transfer between phone and laptop using a 6-digit code or QR.",
-    },
-  ],
+  itemListElement: ALL_TOOLS.map((tool, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: tool.title,
+    url: `${SITE_URL}${tool.href}`,
+    description: tool.seoDescription,
+  })),
 };
+
+const ICON_MAP: Record<ToolIconKey, typeof FileText> = {
+  "file-text": FileText,
+  mic: Mic,
+  transfer: ArrowLeftRight,
+  merge: Combine,
+  split: Scissors,
+  minimize: Minimize2,
+  "image-pdf": Images,
+  "pdf-image": FileImage,
+  "mail-doc": Mail,
+  "id-card": IdCard,
+  "user-square": UserSquare2,
+  resize: Scaling,
+  "image-compress": ImageDown,
+  "sheet-in": FileSpreadsheet,
+  "sheet-out": Table2,
+  qr: QrCode,
+  key: KeyRound,
+  hash: Hash,
+};
+
+const CATEGORY_SECTIONS: readonly {
+  category: ToolCategory;
+  title: string;
+  subtitle: string;
+}[] = [
+  {
+    category: "pdf",
+    title: "PDF Suite",
+    subtitle: "Merge, split, compress, and convert PDFs cleanly in browser memory",
+  },
+  {
+    category: "image",
+    title: "Job Photo, Passport & Image Studio",
+    subtitle: "Exact 300×300 / 300×80 Teletalk sizing, 300 DPI passport sheets & compression",
+  },
+  {
+    category: "office",
+    title: "Office & Spreadsheet Converters",
+    subtitle: "Cover letters with voice dictation plus Bangla-safe CSV ↔ Excel tools",
+  },
+  {
+    category: "utility",
+    title: "Everyday Privacy Utilities",
+    subtitle: "Permanent static QR codes, Web Crypto passwords & Bangla + English word stats",
+  },
+];
 
 const WAVE_HEIGHTS = [10, 20, 14, 24, 16, 22, 12, 18, 10];
 
@@ -76,24 +125,24 @@ export default function HomePage() {
       {/* Editorial Hero + Product Preview Window */}
       <section className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-foreground-secondary shadow-xs backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-            <span>100% Browser-Only</span>
+          <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-surface/90 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-foreground-secondary shadow-xs backdrop-blur-sm sm:gap-2 sm:px-3.5 sm:text-xs">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-success" aria-hidden="true" />
+            <span>18 Browser-Only Tools</span>
             <span className="text-border-strong">•</span>
-            <span className="text-foreground-muted">Zero Uploads &amp; Unlimited</span>
+            <span className="text-foreground-muted">Zero Uploads</span>
           </div>
 
           <h1 className="mt-6 text-4xl font-bold tracking-[-0.035em] text-foreground sm:text-5xl lg:text-[56px] lg:leading-[1.08]">
             Speak to fill PDF forms, dictate in Bangla &amp;{" "}
             <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-indigo-400">
-              share files instantly.
+              handle everyday files locally.
             </span>
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-foreground-muted sm:text-[17px]">
-            Three quiet, fast browser tools built for everyday laptop and phone
-            friction. No accounts, no API limits, and your private documents never
-            leave your device.
+            Eighteen fast, private browser utilities — from Voice Form Filling and
+            P2P Transfer to PDF merging, Teletalk 300×300 job photos, Excel ↔ CSV,
+            and static QR codes. Zero server uploads.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -114,13 +163,13 @@ export default function HomePage() {
               <span>Voice Typing</span>
             </Link>
 
-            <Link
-              href="/transfer"
+            <a
+              href="#all-tools"
               className="studio-card inline-flex min-h-[48px] items-center gap-2 rounded-xl px-5 text-sm font-semibold text-foreground transition-colors hover:bg-surface-subtle"
             >
-              <ArrowLeftRight className="h-4 w-4 text-accent" strokeWidth={2} aria-hidden="true" />
-              <span>P2P Transfer</span>
-            </Link>
+              <span>Browse All 18 Tools</span>
+              <ArrowRight className="h-4 w-4 text-accent" strokeWidth={2} aria-hidden="true" />
+            </a>
           </div>
         </div>
 
@@ -212,18 +261,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Asymmetric Modern SaaS Bento Grid */}
-      <section aria-labelledby="bento-heading" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      {/* Asymmetric Modern SaaS Bento Grid (Flagship 3) */}
+      <section aria-labelledby="bento-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">
-              Workspace Suite
+              Flagship Workspace
             </p>
             <h2
               id="bento-heading"
               className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
-              Three focused tools, designed like native apps.
+              Three signature workflows, designed like native apps.
             </h2>
           </div>
           <Link
@@ -248,12 +297,12 @@ export default function HomePage() {
               </div>
 
               <h3 className="mt-5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                Voice PDF &amp; Image Form Filler
+                Voice Document &amp; Form Filler
               </h3>
               <p className="mt-2 max-w-lg text-sm leading-relaxed text-foreground-muted">
-                Open any PDF or photographed paper form, click directly onto a blank
-                field, speak in Bengali or 100+ languages, translate to English on-device,
-                and export a high-DPI PDF with unbroken Bengali glyphs.
+                Open any PDF, Word (.docx), Excel (.xlsx), or photographed form, click
+                directly onto any cell, speak in Bengali or 100+ languages, translate to
+                English on-device, and export cleanly in the original format.
               </p>
 
               {/* Inline Micro-Visual */}
@@ -261,7 +310,7 @@ export default function HomePage() {
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="rounded-lg border border-border bg-surface p-3">
                     <p className="font-mono text-[10px] font-semibold text-accent">01. CLICK</p>
-                    <p className="mt-1 text-xs font-semibold text-foreground">Place box anywhere</p>
+                    <p className="mt-1 text-xs font-semibold text-foreground">PDF, Word &amp; Excel</p>
                   </div>
                   <div className="rounded-lg border border-border bg-surface p-3">
                     <p className="font-mono text-[10px] font-semibold text-accent">02. SPEAK</p>
@@ -269,7 +318,7 @@ export default function HomePage() {
                   </div>
                   <div className="rounded-lg border border-border bg-surface p-3">
                     <p className="font-mono text-[10px] font-semibold text-success">03. EXPORT</p>
-                    <p className="mt-1 text-xs font-semibold text-foreground">Crisp local PDF</p>
+                    <p className="mt-1 text-xs font-semibold text-foreground">Original format locally</p>
                   </div>
                 </div>
               </div>
@@ -277,8 +326,8 @@ export default function HomePage() {
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-2">
               <div className="flex flex-wrap gap-2 text-xs font-medium text-foreground-muted">
-                <span className="rounded-md bg-surface-subtle px-2.5 py-1">PDF + JPG/PNG</span>
-                <span className="rounded-md bg-surface-subtle px-2.5 py-1">Sample Form Included</span>
+                <span className="rounded-md bg-surface-subtle px-2.5 py-1">PDF + DOCX + XLSX</span>
+                <span className="rounded-md bg-surface-subtle px-2.5 py-1">1-Click Checkboxes</span>
               </div>
               <Link
                 href="/form-filler"
@@ -366,6 +415,78 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Complete 18-Tool Directory (Categorized & Crawlable) */}
+      <section
+        id="all-tools"
+        aria-labelledby="directory-heading"
+        className="mx-auto max-w-6xl px-4 py-10 sm:px-6"
+      >
+        <div className="flex flex-col justify-between gap-2 border-t border-border pt-10 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">
+              Complete Toolkit
+            </p>
+            <h2
+              id="directory-heading"
+              className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
+              15 more instant browser tools — zero sign-up.
+            </h2>
+          </div>
+          <Link
+            href="/form-filler"
+            className="text-xs font-semibold text-accent hover:underline"
+          >
+            Open 2-row studio toolbar →
+          </Link>
+        </div>
+
+        <div className="mt-8 space-y-8">
+          {CATEGORY_SECTIONS.map((group) => {
+            const tools = ALL_TOOLS.filter((t) => t.category === group.category);
+            return (
+              <div key={group.category} className="space-y-3.5">
+                <div>
+                  <h3 className="text-base font-bold text-foreground">{group.title}</h3>
+                  <p className="text-xs text-foreground-muted">{group.subtitle}</p>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {tools.map((tool) => {
+                    const Icon = ICON_MAP[tool.icon] ?? FileText;
+                    return (
+                      <Link
+                        key={tool.id}
+                        href={tool.href}
+                        className="bento-card group flex items-start gap-3.5 rounded-xl p-4"
+                      >
+                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+                          <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-sm font-bold text-foreground group-hover:text-accent">
+                              {tool.shortLabel}
+                            </span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 shrink-0 text-foreground-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                              aria-hidden="true"
+                            />
+                          </div>
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-foreground-muted">
+                            {tool.tagline}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {/* Clean Minimal Architectural Trust Strip */}
       <section aria-labelledby="pillars-heading" className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <h2 id="pillars-heading" className="sr-only">
@@ -379,7 +500,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-sm font-bold text-foreground">Zero Server Uploads</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-foreground-muted">
-                PDFs, ID scans, and form fills stay inside browser memory from start to download.
+                PDFs, ID scans, spreadsheets, and photos stay inside browser memory from start to download.
               </p>
             </div>
           </div>
@@ -403,7 +524,7 @@ export default function HomePage() {
             <div>
               <h3 className="text-sm font-bold text-foreground">Built for Bangla &amp; Global</h3>
               <p className="mt-1 text-[13px] leading-relaxed text-foreground-muted">
-                Crisp Noto Sans Bengali ligatures in both live preview and exported PDF files.
+                Crisp Noto Sans Bengali ligatures in forms, cover letters, UTF-8 Excel sheets, and word counts.
               </p>
             </div>
           </div>
